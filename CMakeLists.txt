@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(adLEuclideanDevice VERSION 0.4.52 LANGUAGES C CXX)
+project(adLEuclideanDevice VERSION 0.4.53 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -110,3 +110,5 @@ if(ADL_BUILD_CLAP)
         CLAP_ID "com.adlaudiolab.adleuclideandevice"
         CLAP_FEATURES note-effect)
 endif()
+
+include(cmake/adLLV2Fix.cmake)

@@ -1,5 +1,5 @@
 # adLEuclideanDevice — User manual
-adLAudioLab · V0.4.52
+adLAudioLab · V0.4.53
 
 ## 1. Musical principle
 The rhythmic cycle is defined by STEPS, TRIGS, ROTATE and DIVISION. DRUM uses a fixed pitch, NOTE uses scale degrees, and CHORD uses chord positions. Rhythmic and musical sequence lengths are independent.
