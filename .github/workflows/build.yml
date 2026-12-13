@@ -1,0 +1,38 @@
+name: Plugin builds
+on:
+  workflow_dispatch:
+  pull_request:
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libjack-jackd2-dev libfreetype6-dev libfontconfig1-dev libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev libgl1-mesa-dev
+      - name: Dependencies
+        shell: bash
+        run: |
+          git clone --depth 1 --branch 9.0.7 https://github.com/juce-framework/JUCE.git deps/JUCE
+          test "$(git -C deps/JUCE rev-parse HEAD)" = "ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a"
+          git clone https://github.com/free-audio/clap-juce-extensions.git deps/clap-juce-extensions
+          git -C deps/clap-juce-extensions checkout 54b3c3268ab6721a7afeef813c9e1ce43a3d0fcd
+          git -C deps/clap-juce-extensions submodule update --init --recursive
+          test "$(git -C deps/clap-juce-extensions/clap-libs/clap rev-parse HEAD)" = "29ffcc273be7c7c651f6c9953b99e69700e2387a"
+          test "$(git -C deps/clap-juce-extensions/clap-libs/clap-helpers rev-parse HEAD)" = "a61bcdf0ecc2c8db1e80bfe8bf9cb7e8d9fd2bbc"
+      - name: Configure
+        shell: bash
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJUCE_PATH="$PWD/deps/JUCE" -DCLAP_JUCE_EXTENSIONS_PATH="$PWD/deps/clap-juce-extensions" -DADL_BUILD_CLAP=ON -DADL_BUILD_LV2=ON
+      - name: Build
+        run: cmake --build build --config Release --parallel 2
+      - name: Archive bundles
+        shell: bash
+        run: tar -czf adLEuclideanDevice-${{ runner.os }}.tar.gz -C build/adLEuclideanDevice_artefacts/Release .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adLEuclideanDevice-${{ runner.os }}
+          path: adLEuclideanDevice-${{ runner.os }}.tar.gz
