@@ -6,3 +6,8 @@
 *.zip
 
 /AutoBuild.ps1
+
+/old/
+/gui/
+/releases/
+*.bak

@@ -1718,17 +1718,16 @@ adLEuclideanDeviceAudioProcessorEditor::adLEuclideanDeviceAudioProcessorEditor (
     adLEuclideanDeviceAudioProcessor& p)
     : juce::AudioProcessorEditor (&p), processor (p)
 {
-    title.setText ("adL Euclidean Device", juce::dontSendNotification);
+    title.setText ("adLEuclideanDevice", juce::dontSendNotification);
     title.setFont (juce::FontOptions (juce::Font::getDefaultSerifFontName(), 22.0f, juce::Font::bold));
     title.setColour (juce::Label::textColourId, juce::Colour {0xffe0cba5});
     title.setJustificationType (juce::Justification::centredLeft);
     addAndMakeVisible (logicalCanvas);
     logicalCanvas.setBounds (0, 0, kWindowWidth, kWindowHeight);
     logicalCanvas.addAndMakeVisible (title);
-    subtitle.setText ("VERSION " + juce::String (adl::kReleaseVersion) +
-                      "  /  DRUM - NOTE - CHORD  /  PPQ SYNC",
-                      juce::dontSendNotification);
+    subtitle.setText ("VERSION " + juce::String (adl::kReleaseVersion), juce::dontSendNotification);
     subtitle.setFont (juce::FontOptions (11.0f));
+    subtitle.setJustificationType (juce::Justification::centred);
     subtitle.setColour (juce::Label::textColourId, dim);
     logicalCanvas.addAndMakeVisible (subtitle);
     syncStatus.setJustificationType (juce::Justification::centredRight);
@@ -1798,8 +1797,8 @@ void adLEuclideanDeviceAudioProcessorEditor::resized()
         processor.editorWidth.store (juce::jlimit (896, 1920, juce::roundToInt (kWindowWidth * transform.mat00)));
     logicalCanvas.setTransform (transform);
     title.setBounds (66, 12, 270, 30);
-    subtitle.setBounds (350, 18, 610, 18);
-    syncStatus.setBounds (kWindowWidth-310, 18, 245, 18);
+    subtitle.setBounds (350, 12, 580, 30);
+    syncStatus.setBounds (kWindowWidth-310, 12, 245, 30);
     // GUI V1.0.0: native geometry aligned with the four VFD overlays.
     for (int i = 0; i < adl::kTrackCount; ++i)
     {
@@ -1812,7 +1811,7 @@ void adLEuclideanDeviceAudioProcessorEditor::timerCallback()
     const bool connected = processor.getDisplaySyncOK();
     syncStatus.setText (connected ? (processor.getDisplayPlaying() ? "HOST SYNC  /  PLAYING"
                                                               : "HOST SYNC  /  STOP")
-                                   : "WAITING FOR HOST PPQ", juce::dontSendNotification);
+                                   : "WAITING FOR HOST", juce::dontSendNotification);
     syncStatus.setColour (juce::Label::textColourId,
                           connected ? juce::Colour {0xff82d5b4} : dim);
     for (auto& row : rows) row->refresh();
