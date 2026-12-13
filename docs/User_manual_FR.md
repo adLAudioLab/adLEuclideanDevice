@@ -1,6 +1,6 @@
 # adLEuclideanDevice — Manuel utilisateur
 
-adLAudioLab · V0.4.53
+adLAudioLab · V0.4.54
 
 Séquenceur euclidien MIDI à quatre pistes
 
@@ -50,7 +50,7 @@ L’indicateur de synchronisation renseigne sur les informations reçues du DAW.
 |----------------------|-----------------------------------------------------------------|
 | HOST SYNC / PLAYING  | Position PPQ et tempo disponibles ; transport en lecture.       |
 | HOST SYNC / STOP     | Informations de synchronisation disponibles ; transport arrêté. |
-| WAITING FOR HOST PPQ | Position musicale indisponible ou non valide.                   |
+| WAITING FOR HOST | Position musicale indisponible ou non valide.                   |
 
 ### 2.3 Canaux MIDI
 
@@ -431,7 +431,7 @@ Le plugin ne dispose pas d’un navigateur de presets interne distinct ni d’un
 |                                                    |                                                                                                                                                                       |
 |----------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Aucun son                                          | Vérifier le routage MIDI vers l’instrument, les canaux de réception et l’état du transport du DAW.                                                                    |
-| WAITING FOR HOST PPQ                               | Vérifier que le DAW transmet un tempo et une position musicale PPQ valides.                                                                                           |
+| WAITING FOR HOST                               | Vérifier que le DAW transmet un tempo et une position musicale PPQ valides.                                                                                           |
 | déclenchement non audible                          | Vérifier TRIGS, MUTE et PROB ; PROB à 0 % supprime les événements.                                                                                                    |
 | NOTE ne suit pas CHORD                             | Vérifier HARMONY (TONES ou PASSING), SOURCE (T1 à T4) et le mode CHORD de la piste source.                                                                            |
 | Résultat inattendu en PASSING                      | Vérifier la position rythmique du déclenchement, la durée MIDI, l’accord source et l’aperçu harmonisé.                                                                |
