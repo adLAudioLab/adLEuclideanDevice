@@ -13,3 +13,5 @@ GNU AGPL v3 reference: https://www.gnu.org/licenses/agpl-3.0.txt.
 CLAP submodules: `clap` `29ffcc273be7c7c651f6c9953b99e69700e2387a`; `clap-helpers` `a61bcdf0ecc2c8db1e80bfe8bf9cb7e8d9fd2bbc`.
 
 When distributing binaries, include the applicable upstream copyright and license notices and provide the corresponding source as required by the applicable licenses. The dependency repositories and their recursive submodules are the authoritative sources for their license texts.
+
+The LV2 build generates a locally corrected JUCE wrapper using `cmake/adLLV2Fix.cmake`. The upstream JUCE source remains unchanged; the generated wrapper retains upstream licensing. See [BUILD.md](BUILD.md). License notices are provided in [licenses/](licenses/).

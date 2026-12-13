@@ -2,11 +2,12 @@
 adLAudioLab · V0.4.53
 
 ## 1. Musical principle
-The rhythmic cycle is defined by STEPS, TRIGS, ROTATE and DIVISION. DRUM uses a fixed pitch, NOTE uses scale degrees, and CHORD uses chord positions. Rhythmic and musical sequence lengths are independent.
-Four independent Euclidean MIDI tracks operate in DRUM, NOTE or CHORD mode. The rhythmic cycle determines trigger positions; the musical sequence determines the note or chord associated with each theoretical trigger. PROB and MUTE suppress MIDI output without stopping theoretical sequence progression. NOTE tracks can follow the theoretical harmony of a CHORD track.
+Four independent Euclidean MIDI tracks operate in DRUM, NOTE or CHORD mode. STEPS, TRIGS, ROTATE and DIVISION determine rhythmic trigger positions; the musical sequence determines the note or chord associated with each theoretical trigger. DRUM uses a fixed pitch, NOTE uses scale degrees and CHORD uses chord positions. Rhythmic and musical sequence lengths are independent. PROB and MUTE suppress MIDI output without stopping theoretical sequence progression. NOTE tracks can follow the theoretical harmony of a CHORD track.
 
 ## 2. Installation and host operation
-Windows x64 builds are available in VST3, CLAP and LV2 formats. Linux and macOS builds are unverified. Install the entire plugin bundle where applicable and configure the host scan paths. Insert the sequencer before a MIDI instrument or route its MIDI output to an instrument. It has no internal sound generator. Stereo audio passes through unchanged; incoming MIDI is replaced by generated events. Start the DAW transport. HOST SYNC / PLAYING and HOST SYNC / STOP indicate valid host synchronisation; WAITING FOR HOST PPQ indicates unavailable or invalid musical position. CH selects MIDI channel 1–16. Configure the receiving instrument accordingly. Install the .clap file or complete .vst3 and .lv2 bundles in the corresponding host scan paths, then rescan. MIDI output support depends on the host. No standalone format is distributed.
+Windows x64 builds are available in VST3, CLAP and LV2 formats. Linux and macOS builds are unverified. Insert the sequencer before a MIDI instrument or route its MIDI output to an instrument. It has no internal sound generator. Stereo audio passes through unchanged; incoming MIDI is replaced by generated events. Start the DAW transport. HOST SYNC / PLAYING and HOST SYNC / STOP indicate valid host synchronisation; WAITING FOR HOST PPQ indicates unavailable or invalid musical position. CH selects MIDI channel 1–16. Configure the receiving instrument accordingly. Install the .clap file or complete .vst3 and .lv2 bundles in the corresponding host scan paths, then rescan. MIDI output support depends on the host. No standalone format is distributed.
+
+On Windows x64, LV2 V0.4.53 was functionally tested in REAPER: 4/4 and 6/8 playback, starting at bar 5, stop/restart, looping, tempo changes and a 4/4 to 6/8 transition. These tests do not establish exact MIDI event timing equivalence across formats or compatibility with all hosts.
 
 ## 3. Interface
 Four separate panels contain VFD displays, up to 32 rhythmic steps and 16 musical cells. Common controls remain in place across modes; unavailable controls are hidden. Active CHORD cells open the chord editor. The window retains its aspect ratio (1280 × 952 reference size), with 90% initial scale and 70–150% limits. The chord editor follows the scale; window size is stored in plugin state.
@@ -17,7 +18,7 @@ Four separate panels contain VFD displays, up to 32 rhythmic steps and 16 musica
 | STEPS | 1–32 |
 | TRIGS | 0–STEPS; evenly distributed triggers |
 | ROTATE | 0–STEPS minus 1; rotates the pattern |
-| DIVISION | 1/4, 1/8, 1/16, 1/32 and triplet variants |
+| DIVISION | 1/4, 1/8, 1/16, 1/32, 1/4T, 1/8T, 1/16T, 1/32T |
 | VEL | 1–127 |
 | GATE | 5–95% of step duration; ARP has its own gate |
 | CH | 1–16 |
