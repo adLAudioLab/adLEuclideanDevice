@@ -1,16 +1,16 @@
 # adLEuclideanDevice — User manual
-adLAudioLab · V0.4.54
+adLAudioLab · V0.4.64
 
 ## 1. Musical principle
 Four independent Euclidean MIDI tracks operate in DRUM, NOTE or CHORD mode. STEPS, TRIGS, ROTATE and DIVISION determine rhythmic trigger positions; the musical sequence determines the note or chord associated with each theoretical trigger. DRUM uses a fixed pitch, NOTE uses scale degrees and CHORD uses chord positions. Rhythmic and musical sequence lengths are independent. PROB and MUTE suppress MIDI output without stopping theoretical sequence progression. NOTE tracks can follow the theoretical harmony of a CHORD track.
 
 ## 2. Installation and host operation
-Windows x64 builds are available in VST3, CLAP and LV2 formats. Linux and macOS builds are unverified. Insert the sequencer before a MIDI instrument or route its MIDI output to an instrument. It has no internal sound generator. Stereo audio passes through unchanged; incoming MIDI is replaced by generated events. Start the DAW transport. HOST SYNC / PLAYING and HOST SYNC / STOP indicate valid host synchronisation; WAITING FOR HOST indicates unavailable or invalid musical position. CH selects MIDI channel 1–16. Configure the receiving instrument accordingly. Install the .clap file or complete .vst3 and .lv2 bundles in the corresponding host scan paths, then rescan. MIDI output support depends on the host. No standalone format is distributed.
+Build targets include VST3, CLAP and LV2. Insert the sequencer before a MIDI instrument or route its MIDI output to an instrument. It has no internal sound generator. Stereo audio passes through unchanged; incoming MIDI is replaced by generated events. Start the DAW transport. HOST SYNC / PLAYING and HOST SYNC / STOP indicate valid host synchronisation; WAITING FOR HOST indicates unavailable or invalid musical position. CH selects MIDI channel 1–16. Configure the receiving instrument accordingly. Install the .clap file or complete .vst3 and .lv2 bundles in the corresponding host scan paths, then rescan. MIDI output support depends on the host. The experimental Standalone opens the interface and lacks an internal clock and independent transport.
 
 On Windows x64, LV2 V0.4.53 was functionally tested in REAPER: 4/4 and 6/8 playback, starting at bar 5, stop/restart, looping, tempo changes and a 4/4 to 6/8 transition. These tests do not establish exact MIDI event timing equivalence across formats or compatibility with all hosts.
 
 ## 3. Interface
-Four separate panels contain VFD displays, up to 32 rhythmic steps and 16 musical cells. Common controls remain in place across modes; unavailable controls are hidden. Active CHORD cells open the chord editor. The window retains its aspect ratio (1280 × 952 reference size), with 90% initial scale and 70–150% limits. The chord editor follows the scale; window size is stored in plugin state.
+Each of the four tracks has a VFD, up to 32 rhythmic steps and 16 musical cells. Right-click the background to choose White or Black. The chord editor follows the selected theme. Each instance stores its theme. The bar under each track number lights on MIDI note-on events. The version appears under the host status. CHORD hides SCALE in FREE mode. Common controls remain in place across modes; unavailable controls are hidden. Active CHORD cells open the chord editor. The window retains its aspect ratio (1280 × 926 reference size), with 90% initial scale and 70–150% limits. The chord editor follows the scale; window size is stored in plugin state.
 
 ## 4. Common controls
 | Control | Range / behaviour |

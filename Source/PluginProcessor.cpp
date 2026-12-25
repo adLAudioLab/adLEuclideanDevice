@@ -304,9 +304,13 @@ void adLEuclideanDeviceAudioProcessor::process (juce::AudioBuffer<SampleType>& a
     const auto emit = [&] (const adl::MidiEvent& e)
     {
         if (e.type == adl::MidiEvent::Type::noteOn)
+        {
+            if (e.trackIndex >= 0 && e.trackIndex < adl::kTrackCount && e.velocity > 0)
+                trigActivity[static_cast<std::size_t>(e.trackIndex)].fetch_add (1, std::memory_order_relaxed);
             sendMidi (juce::MidiMessage::noteOn (e.channel, e.note,
                                                 static_cast<juce::uint8> (e.velocity)),
                       e.sampleOffset);
+        }
         else
             sendMidi (juce::MidiMessage::noteOff (e.channel, e.note), e.sampleOffset);
     };
@@ -408,6 +412,7 @@ void adLEuclideanDeviceAudioProcessor::getStateInformation (juce::MemoryBlock& d
 {
     if (const auto xml = parameters.copyState().createXml())
     {
+        xml->setAttribute ("editorBlack", editorBlack.load());
         xml->setAttribute ("editorWidth", editorWidth.load());
         copyXmlToBinary (*xml, dest);
     }
@@ -418,6 +423,7 @@ void adLEuclideanDeviceAudioProcessor::setStateInformation (const void* data, in
     const auto xml = getXmlFromBinary (data, size);
     if (xml != nullptr && xml->hasTagName (parameters.state.getType().toString()))
     {
+        editorBlack.store (xml->getBoolAttribute ("editorBlack", false));
         editorWidth.store (juce::jlimit (896, 1920, xml->getIntAttribute ("editorWidth", 1152)));
         parameters.replaceState (juce::ValueTree::fromXml (*xml));
     }

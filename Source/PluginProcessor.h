@@ -58,6 +58,8 @@ public:
     // APVTS and without allocations on the audio thread.
     void setFullChordPreview(int track, int slot, const adl::Chord& chord) noexcept;
 
+    std::array<std::atomic<unsigned>, adl::kTrackCount> trigActivity {};
+    std::atomic<bool> editorBlack { false };
     std::atomic<int> editorWidth { 1152 };
 
 private:

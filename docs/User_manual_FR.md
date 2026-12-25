@@ -1,6 +1,6 @@
 # adLEuclideanDevice — Manuel utilisateur
 
-adLAudioLab · V0.4.54
+adLAudioLab · V0.4.64
 
 Séquenceur euclidien MIDI à quatre pistes
 
@@ -27,9 +27,9 @@ Chaque déclenchement théorique fait avancer l’index de la séquence NOTE ou 
 
 ## 2. Installation et utilisation dans un DAW
 
-adLEuclideanDevice est un plugin MIDI disponible sous Windows x64 aux formats VST3, CLAP et LV2. La compilation de ces trois formats sous Windows est vérifiée. Linux et macOS ne sont pas encore validés. Il génère des messages MIDI destinés à un instrument logiciel ou matériel ; il ne possède pas de moteur sonore interne.
+adLEuclideanDevice se compile aux formats VST3, CLAP et LV2. Il génère des messages MIDI destinés à un instrument logiciel ou matériel ; il ne possède pas de moteur sonore interne.
 
-Installer le fichier .clap ou les dossiers complets .vst3 et .lv2 dans les chemins de recherche correspondants du DAW, puis relancer son analyse des plugins. Le support de la sortie MIDI dépend de l’hôte. Aucun format autonome n’est distribué à ce stade.
+Installer le fichier .clap ou les dossiers complets .vst3 et .lv2 dans les chemins de recherche correspondants du DAW, puis relancer son analyse des plugins. Le support de la sortie MIDI dépend de l’hôte. Le Standalone expérimental ouvre l’interface. Il ne dispose ni d’une horloge interne ni d’un transport autonome.
 
 Sous Windows x64, le LV2 V0.4.53 a été testé dans REAPER : lecture en 4/4 et 6/8, démarrage à la mesure 5, arrêt et reprise, boucle, changement de tempo et transition 4/4 vers 6/8. Ces essais fonctionnels ne certifient pas l’identité temporelle des événements MIDI entre formats ni la compatibilité avec tous les hôtes.
 
@@ -58,7 +58,9 @@ Chaque piste possède un réglage **CH (1 à 16)**. Il définit le canal des mes
 
 ## 3. Repérer les éléments de l’interface
 
-La fenêtre principale présente quatre pistes sur des platines distinctes, avec écrans VFD. Les commandes communes restent au même emplacement dans les trois modes ; les commandes spécifiques indisponibles sont masquées. La fenêtre conserve son rapport largeur/hauteur : largeur de référence 1280 pixels, hauteur 952 ; échelle initiale 90 %, limites 70 à 150 %. Le popup CHORD suit la même échelle. La taille est mémorisée dans l’état du plugin. Chaque piste comporte :
+La façade regroupe quatre pistes sur une même platine. Un clic droit sur le fond permet de choisir White ou Black. La fenêtre CHORD reprend ce choix. Le trait sous le numéro de piste s’allume au départ des notes MIDI. La version apparaît sous l’état de synchronisation.
+
+Les commandes communes restent fixes quand le mode change. Les commandes indisponibles sont masquées. La fenêtre conserve les proportions de la façade de référence (1280 × 926). L’échelle initiale de 90 % est réglable de 70 à 150 %. La fenêtre CHORD suit la même échelle. Le plugin mémorise la taille et le thème par instance. Chaque piste comporte les éléments suivants.
 
 1.  **Paramètres de mode** : sélection DRUM / NOTE / CHORD, tonalité, gamme, longueur de séquence et fonctions d’harmonisation selon le mode choisi.
 2.  Séquence rythmique : grille euclidienne et commandes STEPS, TRIGS, ROTATE, DIVISION, VEL, GATE et CH, ainsi que le réglage de note ou d’octave applicable.
@@ -167,7 +169,7 @@ En mode CHORD, chaque déclenchement théorique fait avancer la progression ; se
 
 **KEY** transpose l’ensemble des fondamentales de la progression, y compris en mode FREE, en conservant les qualités et les rapports entre les accords.
 
-SCALE définit le contexte de gamme employé par les aides TONAL et HARMONIC. Elle ne modifie pas automatiquement les accords déjà programmés.
+En mode CHORD, SCALE est masquée en FREE. Elle définit le contexte de gamme employé par les aides TONAL et HARMONIC. Elle ne modifie pas automatiquement les accords déjà programmés.
 
 **OCTAVE (−1 à 8)** définit le registre général de la piste. Chaque accord dispose en outre de son propre réglage OCT.
 

@@ -12,6 +12,7 @@ public:
     ~adLEuclideanDeviceAudioProcessorEditor() override = default;
     void paint (juce::Graphics&) override;
     void resized() override;
+    void mouseDown (const juce::MouseEvent&) override;
 private:
     class TrackRow final : public juce::Component
     {
@@ -68,7 +69,11 @@ private:
         JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TrackRow)
     };
     adLEuclideanDeviceAudioProcessor& processor;
-    juce::Image facadeBackground, trackPanels, vfdGlassLayer, grandFramesLayer, miniGlassLayer, miniFramesLayer;
+    bool black = false;
+    void applyTheme();
+    juce::Image facadeBackground;
+    std::array<unsigned, adl::kTrackCount> lastTrig {};
+    std::array<double, adl::kTrackCount> trigUntil {};
     juce::Component logicalCanvas;
     juce::Label title, subtitle, syncStatus;
     std::unique_ptr<juce::LookAndFeel> tooltipLookAndFeel;
