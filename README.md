@@ -13,7 +13,7 @@ Séquenceur MIDI euclidien à quatre pistes indépendantes : DRUM, NOTE et CHORD
 
 La V0.4.64 propose les façades White et Black par clic droit. La fenêtre CHORD reprend le thème choisi et masque SCALE en mode FREE. Le trait sous chaque numéro de piste signale les départs de notes.
 
-Formats prévus pour Windows et Linux — VST3, CLAP et LV2. Le Standalone expérimental permet d’ouvrir l’interface. Sans horloge interne ni transport autonome, il ne permet pas de lancer seul la séquence. AU est également configurable sous macOS.
+Formats prévus pour Windows et Linux — VST3, CLAP et LV2. Le Standalone expérimental permet d’ouvrir l’interface. Sans horloge interne ni transport autonome, il ne permet pas de lancer seul la séquence.
 
 [Manuel français](docs/User_manual_FR.md)
 
@@ -22,7 +22,7 @@ Four independent Euclidean MIDI tracks: DRUM, NOTE and CHORD. Up to 32 rhythmic 
 
 In V0.4.64, right-click to switch between White and Black. The CHORD window follows the selected theme and hides SCALE in FREE mode. The bar under each track number indicates note-on events.
 
-Windows and Linux targets include VST3, CLAP and LV2. The experimental Standalone opens the interface but lacks an internal clock and transport for independent playback. AU is also configurable on macOS.
+Windows and Linux targets include VST3, CLAP and LV2. The experimental Standalone opens the interface but lacks an internal clock and transport for independent playback.
 
 [English reference manual](docs/User_manual_EN.md).
 
